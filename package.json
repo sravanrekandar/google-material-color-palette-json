@@ -1,30 +1,64 @@
 {
   "name": "google-material-color-palette-json",
-  "version": "2.0.0",
-  "repository": "https://github.com/sravanrekandar/google-material-color-palette-json.git",
-  "description": "A json file to represent google material's color palette. Created to use in React/ React Native",
-  "main": "lib/palette.js",
+  "version": "3.0.0",
+  "description": "Google Material Design color palette as a typed TypeScript/JavaScript module with full IntelliSense support",
+  "author": "sravanrekandar@gmail.com",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sravanrekandar/google-material-color-palette-json.git"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./scss": "./dist/_palette.scss"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "test": "npm run build && mocha",
-    "clean": "rimraf lib && mkdirp lib",
-    "create-umd": "browserify src/browserify-entry -o lib/palette-umd.js -s PALETTE",
-    "build": "npm run clean && node src/index.js && npm run create-umd"
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build",
+    "clean": "rimraf dist"
   },
   "keywords": [
     "material",
     "design",
     "color",
-    "pallette"
+    "palette",
+    "google",
+    "typescript",
+    "material-design",
+    "colors",
+    "react",
+    "react-native",
+    "sass",
+    "scss"
   ],
-  "author": "sravanrekandar@gmail.com",
-  "license": "MIT",
   "devDependencies": {
-    "browserify": "^13.1.1",
-    "handlebars": "^4.0.5",
-    "jquery": "^3.1.0",
-    "jsdom": "^9.5.0",
-    "mkdirp": "^0.5.1",
-    "mocha": "^3.2.0",
-    "rimraf": "^2.5.4"
-  }
+    "rimraf": "^5.0.0",
+    "tsup": "^8.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^2.0.0"
+  },
+  "sideEffects": false
 }
