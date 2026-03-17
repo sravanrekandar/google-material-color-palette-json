@@ -1,6 +1,6 @@
 {
   "name": "google-material-color-palette-json",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Google Material Design color palette as a typed TypeScript/JavaScript module with full IntelliSense support",
   "author": "sravanrekandar@gmail.com",
   "license": "MIT",

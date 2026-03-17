@@ -4,6 +4,8 @@ Google Material Design's color palette as a typed TypeScript/JavaScript module w
 
 Color values sourced from [Google Material Design Color System](https://material.io/design/color/the-color-system.html).
 
+**[Interactive Color Palette](https://sravanrekandar.github.io/google-material-color-palette-json/)** — Browse all colors visually. Click any swatch to copy its palette accessor and hex code.
+
 ## Install
 
 ```bash
