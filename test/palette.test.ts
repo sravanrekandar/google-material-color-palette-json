@@ -106,7 +106,7 @@ describe('Material Color Palette', () => {
     );
   });
 
-  describe('specific known values (regression)', () => {
+  describe('JS access - specific known values (regression)', () => {
     it('palette.red.shade_500 === #f44336', () => {
       expect(palette.red.shade_500).toBe('#f44336');
     });
@@ -125,6 +125,24 @@ describe('Material Color Palette', () => {
 
     it('palette.amber.shade_A700 === #ffab00', () => {
       expect(palette.amber.shade_A700).toBe('#ffab00');
+    });
+  });
+
+  describe('JS access - dynamic property access', () => {
+    it('can access colors via bracket notation', () => {
+      const colorName = 'red' as const;
+      const shade = 'shade_500' as const;
+      expect(palette[colorName][shade]).toBe('#f44336');
+    });
+
+    it('can iterate all color groups and access shades', () => {
+      const allColors = [...COLOR_NAMES_WITH_ACCENTS, ...COLOR_NAMES_WITHOUT_ACCENTS];
+      for (const color of allColors) {
+        const group = palette[color];
+        for (const [, hex] of Object.entries(group)) {
+          expect(hex).toMatch(HEX_COLOR_REGEX);
+        }
+      }
     });
   });
 
@@ -177,5 +195,66 @@ describe('SCSS Variables', () => {
     expect(scss).toContain('$md-deep-orange-500:');
     expect(scss).toContain('$md-blue-grey-500:');
     expect(scss).toContain('$md-light-green-500:');
+  });
+});
+
+describe('CSS Utility Classes', () => {
+  const cssPath = resolve(import.meta.dirname, '../dist/palette.css');
+  let css: string;
+
+  try {
+    css = readFileSync(cssPath, 'utf-8');
+  } catch {
+    css = '';
+  }
+
+  it('dist/palette.css exists and is non-empty', () => {
+    expect(css.length).toBeGreaterThan(0);
+  });
+
+  it('contains the header comment', () => {
+    expect(css).toContain('/* Google Material Design Color Palette');
+  });
+
+  it('contains 512 CSS class declarations (256 color + 256 bg)', () => {
+    const matches = css.match(/\.palette-/g);
+    expect(matches).toHaveLength(512);
+  });
+
+  it('contains text color class for red-500', () => {
+    expect(css).toContain('.palette-red-500 { color: #f44336; }');
+  });
+
+  it('contains background color class for red-500', () => {
+    expect(css).toContain('.palette-red-500-bg { background-color: #f44336; }');
+  });
+
+  it('contains text color class for deep-purple-a200', () => {
+    expect(css).toContain('.palette-deep-purple-a200 { color: #7c4dff; }');
+  });
+
+  it('contains background color class for deep-purple-a200', () => {
+    expect(css).toContain('.palette-deep-purple-a200-bg { background-color: #7c4dff; }');
+  });
+
+  it('contains black and white classes', () => {
+    expect(css).toContain('.palette-black { color: #000000; }');
+    expect(css).toContain('.palette-black-bg { background-color: #000000; }');
+    expect(css).toContain('.palette-white { color: #ffffff; }');
+    expect(css).toContain('.palette-white-bg { background-color: #ffffff; }');
+  });
+
+  it('uses kebab-case for multi-word color names', () => {
+    expect(css).toContain('.palette-light-blue-500 {');
+    expect(css).toContain('.palette-deep-orange-500 {');
+    expect(css).toContain('.palette-blue-grey-500 {');
+    expect(css).toContain('.palette-light-green-500 {');
+  });
+
+  it('every color class has a matching bg class', () => {
+    const colorClasses = css.match(/\.palette-[\w-]+ \{ color:/g) || [];
+    const bgClasses = css.match(/\.palette-[\w-]+-bg \{ background-color:/g) || [];
+    expect(colorClasses.length).toBe(bgClasses.length);
+    expect(colorClasses.length).toBe(256);
   });
 });

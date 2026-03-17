@@ -23,7 +23,8 @@
         "default": "./dist/index.cjs"
       }
     },
-    "./scss": "./dist/_palette.scss"
+    "./scss": "./dist/_palette.scss",
+    "./css": "./dist/palette.css"
   },
   "files": [
     "dist"

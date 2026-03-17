@@ -10,11 +10,18 @@ function formatShade(shade: string): string {
   return shade.replace('shade_', '').toLowerCase();
 }
 
-const outputPath = resolve(import.meta.dirname, '../dist/_palette.scss');
+const scssPath = resolve(import.meta.dirname, '../dist/_palette.scss');
+const cssPath = resolve(import.meta.dirname, '../dist/palette.css');
 
-const lines: string[] = [
+const scssLines: string[] = [
   '// Google Material Design Color Palette — Sass Variables',
   '// Auto-generated. Do not edit manually.',
+  '',
+];
+
+const cssLines: string[] = [
+  '/* Google Material Design Color Palette — CSS Utility Classes */',
+  '/* Auto-generated. Do not edit manually. */',
   '',
 ];
 
@@ -23,18 +30,26 @@ for (const [colorName, value] of Object.entries(palette)) {
 
   if (typeof value === 'string') {
     // standalone color (black, white)
-    lines.push(`$md-${kebabName}: ${value.toLowerCase()};`);
+    scssLines.push(`$md-${kebabName}: ${value.toLowerCase()};`);
+    cssLines.push(`.palette-${kebabName} { color: ${value.toLowerCase()}; }`);
+    cssLines.push(`.palette-${kebabName}-bg { background-color: ${value.toLowerCase()}; }`);
     continue;
   }
 
-  lines.push(`// ${kebabName}`);
+  scssLines.push(`// ${kebabName}`);
+  cssLines.push(`/* ${kebabName} */`);
   for (const [shade, hex] of Object.entries(value)) {
     const shadeKey = formatShade(shade);
-    lines.push(`$md-${kebabName}-${shadeKey}: ${(hex as string).toLowerCase()};`);
+    scssLines.push(`$md-${kebabName}-${shadeKey}: ${(hex as string).toLowerCase()};`);
+    cssLines.push(`.palette-${kebabName}-${shadeKey} { color: ${(hex as string).toLowerCase()}; }`);
+    cssLines.push(`.palette-${kebabName}-${shadeKey}-bg { background-color: ${(hex as string).toLowerCase()}; }`);
   }
-  lines.push('');
+  scssLines.push('');
+  cssLines.push('');
 }
 
-mkdirSync(dirname(outputPath), { recursive: true });
-writeFileSync(outputPath, lines.join('\n') + '\n');
+mkdirSync(dirname(scssPath), { recursive: true });
+writeFileSync(scssPath, scssLines.join('\n') + '\n');
+writeFileSync(cssPath, cssLines.join('\n') + '\n');
 console.log('Successfully created: dist/_palette.scss');
+console.log('Successfully created: dist/palette.css');
